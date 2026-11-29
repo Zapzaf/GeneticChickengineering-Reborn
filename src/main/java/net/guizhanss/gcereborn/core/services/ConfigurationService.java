@@ -1,5 +1,9 @@
 package net.guizhanss.gcereborn.core.services;
 
+import java.util.Locale;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import javax.annotation.Nonnull;
 
 import net.guizhanss.gcereborn.GeneticChickengineering;
@@ -23,6 +27,7 @@ public final class ConfigurationService {
     private int mutationRate;
     private int resourceFailRate;
     private int resourceBaseTime;
+    private Set<String> disabledResources;
     private boolean painEnabled;
     private double painChance;
     private boolean painDeathEnabled;
@@ -49,6 +54,9 @@ public final class ConfigurationService {
         mutationRate = config.getInt("options.mutation-rate", 1, 30, 100);
         resourceFailRate = config.getInt("options.resource-fail-rate", 0, 0, 100);
         resourceBaseTime = config.getInt("options.resource-base-time", 14, 14, 100);
+        disabledResources = config.getStringList("options.disabled-resources").stream()
+            .map(name -> name.trim().toUpperCase(Locale.ROOT))
+            .collect(Collectors.toUnmodifiableSet());
         painEnabled = config.getBoolean("options.enable-pain", false);
         painChance = config.getDouble("options.pain-chance", 0d, 2d, 100d);
         painDeathEnabled = config.getBoolean("options.pain-kills", false);
@@ -59,6 +67,14 @@ public final class ConfigurationService {
         commandsEnabled = config.getBoolean("commands.enabled", true);
 
         config.save();
+    }
+
+    /**
+     * Whether chickens of this resource (the name in options.disabled-resources, e.g. EMERALD or NETHERITE)
+     * may not produce it.
+     */
+    public boolean isResourceDisabled(@Nonnull String resourceName) {
+        return disabledResources.contains(resourceName.toUpperCase(Locale.ROOT));
     }
 
     public boolean isSubCommandEnabled(@Nonnull String subCommand) {

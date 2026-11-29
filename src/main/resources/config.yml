@@ -20,14 +20,20 @@ options:
   # Default: 30, Range: 1 ~ 100
   mutation-rate: 30
   # The percent chance that a chicken will produce an egg instead of a resource.
-  # Default: 0, Range: 0 ~ 100
-  resource-fail-rate: 0
+  # Default: 25, Range: 0 ~ 100
+  resource-fail-rate: 25
   # The base time for resource generation (in seconds).
-  # Default: 14, Range: 14 ~ 100
-  resource-base-time: 14
+  # Default: 40, Range: 14 ~ 100
+  resource-base-time: 40
+  # Resources that chickens can not produce, by chicken type (the resource name, e.g. DIAMOND, EMERALD, NETHERITE, IRON).
+  # Chickens of these types still exist and can be bred, but the Excitation Chamber makes nothing from them.
+  # EMERALD and NETHERITE are off by default to protect the economy. Use [] to allow everything.
+  disabled-resources:
+    - EMERALD
+    - NETHERITE
   # Should the machines hurt the chickens.
   # This enables the Restoration Chamber.
-  enable-pain: false
+  enable-pain: true
   # The percent chance that a chicken will be hurt by a machine (other than the Restoration Chamber)
   # This check happens once every 0.5 seconds, so low values will be best here
   # The default, 2% will give chickens an average of 6 minutes before exhausted.

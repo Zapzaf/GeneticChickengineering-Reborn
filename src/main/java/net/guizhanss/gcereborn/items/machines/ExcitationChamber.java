@@ -27,6 +27,7 @@ import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import net.guizhanss.gcereborn.GeneticChickengineering;
 import net.guizhanss.gcereborn.items.GCEItems;
 import net.guizhanss.gcereborn.utils.GuiItems;
+import net.guizhanss.gcereborn.items.chicken.ChickenTypes;
 import net.guizhanss.gcereborn.utils.ChickenUtils;
 
 public class ExcitationChamber extends AbstractMachine {
@@ -108,6 +109,11 @@ public class ExcitationChamber extends AbstractMachine {
             // Set the progress bar to always be the resource, since players
             // can abort the recipe if they know the egg is coming
             ItemStack resourceIcon = ChickenUtils.getResource(chicken);
+
+            // Resources turned off in options.disabled-resources are not produced at all
+            if (config.isResourceDisabled(ChickenTypes.getName(ChickenUtils.getDNA(chicken).getTyping()))) {
+                continue;
+            }
 
             ItemStack chickResource;
             if (ThreadLocalRandom.current().nextInt(100) < config.getResourceFailRate()) {
