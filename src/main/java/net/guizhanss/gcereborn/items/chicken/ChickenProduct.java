@@ -7,7 +7,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.bukkit.inventory.ItemStack;
 
-import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
 import net.guizhanss.gcereborn.GeneticChickengineering;
 
@@ -27,11 +27,9 @@ public class ChickenProduct {
 
     @ParametersAreNonnullByDefault
     public ChickenProduct(ItemStack product) {
-        if (product instanceof SlimefunItemStack sfProduct) {
-            this.name = sfProduct.getItemId();
-        } else {
-            this.name = product.getType().name().toUpperCase(Locale.ROOT);
-        }
+        // A Slimefun item is named by its id (read from the item, so it also works before the item is registered)
+        this.name = Slimefun.getItemDataService().getItemData(product)
+            .orElseGet(() -> product.getType().name().toUpperCase(Locale.ROOT));
         this.product = product;
 
     }
